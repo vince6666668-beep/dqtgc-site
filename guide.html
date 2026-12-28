@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="大旗头古村交互导览地图：点击地图点位查看景点介绍，包含推荐游览路线（约1.5小时）。" />
+<title>交互导览地图 - 大旗头古村</title>
+<link rel="stylesheet" href="inner.css">
+<style>.guide-wrap{max-width:1280px;margin:40px auto 64px;padding:0 24px}.guide-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,0.85fr);gap:24px;align-items:start}.map-panel{background:#fff;border:1px solid rgba(201,168,124,0.3);border-radius:8px;padding:14px;box-shadow:0 8px 28px rgba(26,26,46,0.07)}.map-stage{position:relative;width:100%;border-radius:4px;overflow:hidden;background:#ece7de}.map-stage>img{display:block;width:100%;height:auto}.map-pin{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:var(--primary);color:#fff;font-family:inherit;font-size:14px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.28);transition:transform .25s ease,background .25s ease,box-shadow .25s ease;z-index:2}.map-pin:hover{transform:translate(-50%,-50%) scale(1.16);background:var(--primary-dark);z-index:4}.map-pin.active{background:var(--gold);border-color:var(--primary);color:#3a1a12;transform:translate(-50%,-50%) scale(1.22);box-shadow:0 0 0 5px rgba(201,168,124,0.35),0 6px 16px rgba(0,0,0,0.3);z-index:5}.map-pin.active::after{content:attr(data-name);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);white-space:nowrap;padding:4px 10px;font-size:12px;font-weight:600;color:#fff;background:rgba(36,24,18,0.9);border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,0.2);pointer-events:none}.map-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 6px 2px;font-size:12px;color:var(--text-light);line-height:1.7}.map-foot .legend{display:inline-flex;align-items:center;gap:6px}.map-foot .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--primary)}.map-foot .legend i.gold{background:var(--gold);border:1px solid var(--primary)}.side-panel{display:flex;flex-direction:column;gap:18px}.panel-card{background:#fff;border:1px solid rgba(201,168,124,0.3);border-radius:8px;padding:20px 22px;box-shadow:0 8px 28px rgba(26,26,46,0.06)}.panel-card h2{font-size:17px;font-weight:700;color:var(--primary);letter-spacing:1px;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--gold)}.panel-card .panel-hint{font-size:12px;color:var(--text-light);margin:-4px 0 12px;line-height:1.7}.route-list{list-style:none;display:flex;flex-direction:column;gap:6px}.route-btn{width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid transparent;border-radius:6px;background:transparent;font-family:inherit;font-size:13.5px;color:var(--text-body);text-align:left;cursor:pointer;transition:all .25s ease}.route-btn:hover{background:#fcf8f2;border-color:rgba(201,168,124,0.35);color:var(--primary)}.route-btn.active{background:rgba(139,26,26,0.06);border-color:rgba(139,26,26,0.22);color:var(--primary);font-weight:700}.route-num{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}.route-btn.active .route-num{background:var(--gold);color:#3a1a12;border:1px solid var(--primary)}.route-name{flex:1;min-width:0}.route-tag{flex-shrink:0;font-size:11px;color:var(--text-light);font-weight:400}.spot-detail .spot-kicker{font-size:11px;color:var(--gold-deep);letter-spacing:2px;margin-bottom:4px}.spot-detail h3{font-size:21px;font-weight:900;color:var(--primary);letter-spacing:1px;margin-bottom:6px}.spot-detail .spot-tag{display:inline-block;padding:2px 10px;border-radius:30px;background:rgba(201,168,124,0.16);border:1px solid rgba(201,168,124,0.45);font-size:11.5px;color:#8a6a3e;letter-spacing:1px;margin-bottom:10px}.spot-detail p{font-size:13.5px;color:var(--text-light);line-height:1.95;margin-bottom:14px}.spot-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.spot-link{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;font-size:12.5px;font-weight:600;letter-spacing:1px;color:var(--primary);border:1px solid var(--gold);border-radius:2px;background:rgba(201,168,124,0.1);transition:all .3s ease}.spot-link:hover{background:var(--primary);border-color:var(--primary);color:#fff}.spot-nav{display:flex;gap:8px;margin-left:auto}.spot-nav button{padding:8px 12px;font-family:inherit;font-size:12px;color:var(--text-body);background:#fcfaf7;border:1px solid rgba(201,168,124,0.45);border-radius:2px;cursor:pointer;transition:all .25s ease}.spot-nav button:hover{color:var(--primary);border-color:var(--gold);background:rgba(201,168,124,0.12)}.guide-source{margin-top:20px;padding:14px 18px;background:rgba(201,168,124,0.1);border:1px solid rgba(201,168,124,0.35);border-radius:6px;font-size:12.5px;color:var(--text-light);line-height:1.85}.guide-source strong{color:var(--primary)}@media(max-width:960px){.guide-layout{grid-template-columns:1fr}.side-panel{gap:16px}}@media(max-width:560px){.guide-wrap{margin:28px auto 44px;padding:0 16px}.map-panel{padding:8px}.map-pin{width:26px;height:26px;font-size:12px}.map-pin.active::after{font-size:11px;padding:3px 8px}.panel-card{padding:16px 16px 18px}.spot-detail h3{font-size:18px}.spot-nav{margin-left:0;width:100%}.spot-nav button{flex:1}}</style>
+</head>
+<body class="inner-page guide-page">
+<div class="inner-topbar">
+<a class="inner-brand" href="index.html"><img src="logo.png" alt="智绘旗迹">大旗头古村 <span>· 岭南第一村</span></a>
+<div class="inner-top-actions">
+<a class="top-home" href="index.html">首页</a>
+<a class="top-digital" href="digital.html">进入数字方志</a>
+</div>
+</div>
+<header>
+<h1>大旗头古村 · 交互导览地图</h1>
+<div class="subtitle">点击地图点位，查看景点介绍与推荐游览路线</div>
+<a href="index.html#visit" class="back-btn" onclick="if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }">
+<span>←</span> 返回上一页
+</a>
+</header>
+<div class="guide-wrap">
+<div class="guide-layout">
+<div class="map-panel">
+<div class="map-stage" id="mapStage" role="group" aria-label="大旗头古建筑群导览图">
+<img src="2.大旗头概括/导览图.jpg" alt="大旗头古建筑群导览图" />
+</div>
+<div class="map-foot">
+<span class="legend"><i></i> 游览点位</span>
+<span class="legend"><i class="gold"></i> 当前选中点位</span>
+<span>地图底图：大旗头古建筑群导览图</span>
+</div>
+</div>
+<div class="side-panel">
+<div class="panel-card">
+<h2>推荐游览路线</h2>
+<p class="panel-hint">全程约 1.5 小时 · 共 9 个点位，按顺序游览即可。</p>
+<ul class="route-list" id="routeList"></ul>
+</div>
+<div class="panel-card spot-detail" id="spotDetail" aria-live="polite"></div>
+</div>
+</div>
+<div class="guide-source">
+<strong>导览说明：</strong>点位顺序与名称依据《大旗头古建筑群导览图》整理。地图上的圆点位置为交互示意，现场以景区标识牌与导览图为准；古村建筑多为木质结构，请勿吸烟，爱护文物，文明游览。
+</div>
+</div>
+<footer>
+大旗头古村 · 交互导览地图 · 智绘旗迹突击队
+</footer>
+<script>(function(){'use strict';var spots=[{id:1,name:'村口牌坊（入口）',tag:'入口 · 游览起点',x:48.3,y:67.3,desc:'大旗头古村南入口，由此进入古村。村口正对池塘与文塔，镬耳山墙连片展开，是认识古村整体格局的起点。',link:'overview.html',linkText:'查看古村概览'},{id:2,name:'文塔',tag:'文房四宝 · 笔',x:48.9,y:58.3,desc:'三层六角攒尖塔，高 14.9 米，矗立村东，如巨笔直指苍穹，寓意文运昌隆、耕读传家。',link:'culture-detail-2.html',linkText:'查看文塔详页'},{id:3,name:'鱼塘（文房四宝）',tag:'文房四宝 · 墨',x:20.0,y:56.5,desc:'面积 5630 平方米，水波潋滟，如一方巨砚中的墨池，滋养着古村的灵气，也是村前重要的风水面。',link:'culture-detail-3.html',linkText:'查看池塘详页'},{id:4,name:'村口广场 / 晒坪',tag:'文房四宝 · 纸 / 砚',x:39.0,y:63.0,desc:'村前麻石广场如铺展的大纸，东北角灰砂晒坪形如古砚。二者与文塔、池塘共同构成"文房四宝"风水格局，也是古村集会与晒谷的公共空间。',link:'culture.html',linkText:'查看文房四宝'},{id:5,name:'郑绍忠府第',tag:'府第 · 建威第',x:51.8,y:33.7,desc:'广东水师提督郑绍忠的府邸，现存建威第五间两进布局，占地 1340 平方米，展现了清代权贵宅邸的空间设计。',link:'architecture-detail-6.html',linkText:'查看建威第详页'},{id:6,name:'尚书第',tag:'府第 · 尚书衔',x:25.6,y:28.1,desc:'郑绍忠尚书衔府邸，现存一进，建筑规格等级较高，采用四层钢板防盗墙体，是研究岭南建筑防御体系的重要实物。',link:'architecture-detail-5.html',linkText:'查看尚书第详页'},{id:7,name:'郑氏公祠',tag:'祠堂 · 三间三进',x:32.0,y:41.7,desc:'古建筑群中规模最大的祠堂，占地 730 平方米，三间三进，北侧带青云巷，是郑氏家族祭祀祖先、商议族事的重要场所。',link:'architecture-detail-2.html',linkText:'查看郑氏宗祠详页'},{id:8,name:'裕礼郑公祠',tag:'祠堂 · 三间两进',x:34.3,y:49.1,desc:'始建于 1894 年，砖木石结构，灰塑博古脊，三间两进布局，正门麻石门额楷书阴刻"裕礼郑公祠"。',link:'architecture-detail-3.html',linkText:'查看裕礼郑公祠详页'},{id:9,name:'古巷漫游区',tag:'巷道 · 镬耳屋',x:42.0,y:19.2,desc:'六纵一横的梳式巷道与连绵镬耳山墙，是感受古村建筑肌理与慢游古巷的核心区域，建议沿巷道步行游览。',link:'overview-detail-8.html',linkText:'查看古巷与民居'}];var current=0;var mapStage=document.getElementById('mapStage');var routeList=document.getElementById('routeList');var spotDetail=document.getElementById('spotDetail');function renderPins(){spots.forEach(function(s,i){var btn=document.createElement('button');btn.type='button';btn.className='map-pin'+(i===current?' active':'');btn.setAttribute('data-index',i);btn.setAttribute('data-name',s.name);btn.setAttribute('aria-label',s.name);btn.style.left=s.x+'%';btn.style.top=s.y+'%';btn.textContent=s.id;btn.addEventListener('click',function(){selectSpot(i,true);});mapStage.appendChild(btn);});}
+function renderRoute(){routeList.innerHTML=spots.map(function(s,i){return'<li><button type="button" class="route-btn'+(i===current?' active':'')+'" data-index="'+i+'">'+
+'<span class="route-num">'+s.id+'</span>'+
+'<span class="route-name">'+s.name+'</span>'+
+'<span class="route-tag">'+s.tag+'</span>'+
+'</button></li>';}).join('');}
+function renderDetail(){var s=spots[current];spotDetail.innerHTML='<div class="spot-kicker">第 '+s.id+' 站 / 共 '+spots.length+' 站</div>'+
+'<h3>'+s.name+'</h3>'+
+'<span class="spot-tag">'+s.tag+'</span>'+
+'<p>'+s.desc+'</p>'+
+'<div class="spot-actions">'+
+'<a class="spot-link" href="'+s.link+'">'+s.linkText+' <span>→</span></a>'+
+'<div class="spot-nav">'+
+'<button type="button" id="prevSpot" aria-label="上一站">← 上一站</button>'+
+'<button type="button" id="nextSpot" aria-label="下一站">下一站 →</button>'+
+'</div>'+
+'</div>';var prevBtn=document.getElementById('prevSpot');var nextBtn=document.getElementById('nextSpot');if(prevBtn)prevBtn.addEventListener('click',function(){selectSpot((current-1+spots.length)%spots.length);});if(nextBtn)nextBtn.addEventListener('click',function(){selectSpot((current+1)%spots.length);});}
+function updateActive(){Array.prototype.forEach.call(mapStage.querySelectorAll('.map-pin'),function(pin){pin.classList.toggle('active',parseInt(pin.getAttribute('data-index'),10)===current);});Array.prototype.forEach.call(routeList.querySelectorAll('.route-btn'),function(btn){btn.classList.toggle('active',parseInt(btn.getAttribute('data-index'),10)===current);});}
+function selectSpot(index,scrollRoute){current=index;updateActive();renderDetail();if(scrollRoute){var activeBtn=routeList.querySelector('.route-btn.active');if(activeBtn&&activeBtn.scrollIntoView){activeBtn.scrollIntoView({behavior:'smooth',block:'nearest'});}}}
+routeList.addEventListener('click',function(e){var btn=e.target.closest('.route-btn');if(!btn)return;selectSpot(parseInt(btn.getAttribute('data-index'),10));});renderPins();renderRoute();renderDetail();})();</script>
+</body>
+</html>
