@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vince6666668-beep.github.io/dqtgc-site/sitemap.xml
